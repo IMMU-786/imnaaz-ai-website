@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101820">
     <title>IMNAAZ AI</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,10 +12,11 @@
 <div class="app-container">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-brand">
             <img src="logo.png" alt="IMNAAZ AI Logo">
+            <span>IMNAAZ AI</span>
         </div>
 
         <button id="newChatBtn" class="new-chat-btn" type="button">
@@ -32,7 +33,7 @@
             <span class="footer-icon">⚡</span>
             <div>
                 <strong>Your Smart AI Assistant</strong>
-                <p>Fast • Private • Free</p>
+                <p>Smart • Helpful • Creative</p>
             </div>
         </div>
 
@@ -41,42 +42,52 @@
     <!-- MAIN AREA -->
     <main class="main-area">
 
-        <!-- TOP HEADER -->
+        <!-- HEADER -->
         <header class="top-header">
+
+            <button id="menuBtn" class="menu-btn" type="button" aria-label="Toggle sidebar">
+                ☰
+            </button>
 
             <div class="header-brand">
                 <img src="logo.png" alt="IMNAAZ AI">
+                <span>IMNAAZ AI</span>
             </div>
 
             <div class="ollama-status">
                 <span>⚡</span>
-                Powered by Ollama
+                AI Assistant
                 <i></i>
             </div>
 
         </header>
 
-        <!-- CHAT CONTENT -->
+        <!-- CHAT SECTION -->
         <section class="chat-section">
 
-            <div class="welcome-screen">
+            <div class="welcome-screen" id="welcomeScreen">
 
                 <img
                     src="logo.png"
-                    alt="Original IMNAAZ AI Logo"
+                    alt="IMNAAZ AI Logo"
                     class="hero-logo"
                 >
 
-                <h1>Your Intelligent AI Assistant</h1>
+                <h1>How can I help you today?</h1>
+
+                <p class="welcome-subtitle">
+                    Ask anything, learn something new or create something amazing.
+                </p>
 
                 <div class="welcome-message">
                     <span>👋</span>
-                    Hello! How can I help you today?
+                    Welcome to IMNAAZ AI
                 </div>
 
                 <div class="feature-list">
+
                     <div class="feature">
-                        <span>⚡</span> Fast Responses
+                        <span>⚡</span> Smart Answers
                     </div>
 
                     <div class="feature">
@@ -88,8 +99,9 @@
                     </div>
 
                     <div class="feature">
-                        <span>🛡️</span> 100% Private
+                        <span>🖼️</span> Image Support
                     </div>
+
                 </div>
 
             </div>
@@ -98,20 +110,29 @@
 
         </section>
 
-        <!-- INPUT AREA -->
+        <!-- INPUT SECTION -->
         <footer class="bottom-area">
 
+            <!-- PDF ATTACHMENT -->
             <div id="pdfInfo" class="pdf-info" hidden>
                 <span id="pdfName">PDF uploaded</span>
                 <button id="removePdfBtn" type="button">Remove PDF</button>
             </div>
 
+            <!-- IMAGE ATTACHMENT PREVIEW -->
+            <div id="imageInfo" class="image-info" hidden>
+                <span id="imageName">Image selected</span>
+                <button id="removeImageBtn" type="button">Remove Image</button>
+            </div>
+
+            <!-- INPUT BOX -->
             <div class="input-area">
 
                 <button
                     id="uploadPdfBtn"
                     type="button"
                     title="Upload PDF"
+                    aria-label="Upload PDF"
                 >📎</button>
 
                 <input
@@ -121,15 +142,46 @@
                     hidden
                 >
 
+                <button
+                    id="uploadImageBtn"
+                    type="button"
+                    title="Upload Image"
+                    aria-label="Upload Image"
+                >🖼️</button>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    hidden
+                >
+
                 <input
                     type="text"
                     id="userInput"
-                    placeholder="Type your message here..."
+                    placeholder="Message IMNAAZ AI..."
                     autocomplete="off"
+                    aria-label="Type your message"
                 >
 
-                <button id="sendBtn" type="button" title="Send message">
-                    ➤
+                <button
+                    id="sendBtn"
+                    type="button"
+                    title="Send message"
+                    aria-label="Send message"
+                >➤</button>
+
+            </div>
+
+            <!-- EXTRA TOOLS -->
+            <div class="extra-tools">
+
+                <button
+                    id="generateImageBtn"
+                    type="button"
+                    title="Generate an image"
+                >
+                    🎨 Generate Image
                 </button>
 
             </div>
@@ -139,10 +191,14 @@
             <div class="bottom-buttons">
 
                 <button id="clearBtn" type="button">
-                    🗑 Clear
+                    🗑 Clear Chat
                 </button>
 
             </div>
+
+            <p class="footer-note">
+                IMNAAZ AI can make mistakes. Verify important information.
+            </p>
 
         </footer>
 
